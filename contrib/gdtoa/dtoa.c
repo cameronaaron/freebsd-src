@@ -465,7 +465,7 @@ dtoa
 #ifdef Honor_FLT_ROUNDS
 				if (mode > 1)
 				switch(Rounding) {
-				  case 0: goto ret1;
+				  case 0: goto clear_trailing0;
 				  case 2: goto bump_up;
 				  }
 #endif
@@ -484,6 +484,11 @@ dtoa
 							break;
 							}
 					++*s++;
+					}
+				else {
+ clear_trailing0:
+					while(*--s == '0'){}
+					++s;
 					}
 				break;
 				}

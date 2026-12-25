@@ -267,24 +267,30 @@ ATF_TC_BODY(decimal_rounding, tc)
 	testfmt("-4.438", "%.3f", -4.4375);
 	testfmt("4.437", "%.3Lf", 4.4375L);
 	testfmt("-4.438", "%.3Lf", -4.4375L);
+	testfmt("7e+03", "%.3g", 7009.0);
 
 	fesetround(FE_UPWARD);
 	testfmt("4.438", "%.3f", 4.4375);
 	testfmt("-4.437", "%.3f", -4.4375);
 	testfmt("4.438", "%.3Lf", 4.4375L);
 	testfmt("-4.437", "%.3Lf", -4.4375L);
+	testfmt("-7e+03", "%.3g", -7009.0);
 
 	fesetround(FE_TOWARDZERO);
 	testfmt("4.437", "%.3f", 4.4375);
 	testfmt("-4.437", "%.3f", -4.4375);
 	testfmt("4.437", "%.3Lf", 4.4375L);
 	testfmt("-4.437", "%.3Lf", -4.4375L);
+	testfmt("7e+03", "%.3g", 7009.0);
 
 	fesetround(FE_TONEAREST);
 	testfmt("4.438", "%.3f", 4.4375);
 	testfmt("-4.438", "%.3f", -4.4375);
 	testfmt("4.438", "%.3Lf", 4.4375L);
 	testfmt("-4.438", "%.3Lf", -4.4375L);
+	testfmt("7e+03", "%.3g", 7005.0);
+	testfmt("7.00e+03", "%#.3g", 7005.0);
+	testfmt("1.43e+04", "%.4g", 14305.0);
 }
 
 ATF_TC_WITHOUT_HEAD(hexadecimal_floating_point);
